@@ -6,10 +6,37 @@
     <title>Login Page</title>
 </head>
 <body>
-    <form>
+    <form id="loginForm">
         <h1>Welcome to Login Page</h1>
-       Username: <input type="text" name="name" id="name" placeholder="Enter your name"><br>
-       Password:<input type="text" name="pswd" id="pswd" placeholder="Enter password">
+        Username: <input type="text" name="name" id="name" placeholder="Enter your name"><br><br>
+        Password: <input type="password" name="pswd" id="pswd" placeholder="Enter password"><br><br>
+        <button type="submit">Login</button>
     </form>
+
+    <script>
+        function validateForm() {
+            const name = document.getElementById('name').value;
+            const pswd = document.getElementById('pswd').value;
+
+            if (name.trim() === "") {
+                alert("Username cannot be empty");
+                return false;
+            }
+            if (pswd.length < 6) {
+                alert("Password must be at least 6 characters long");
+                return false;
+            }
+
+            alert("Login successful!");
+            return true;
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            // If validation fails (returns false), prevent the form from submitting
+            if (!validateForm()) {
+                event.preventDefault();
+            }
+        });
+    </script>
 </body>
 </html>
